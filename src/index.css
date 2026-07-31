@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans;
+    font-feature-settings: 'cv02','cv03','cv04','cv11';
+  }
+
+  body.light {
+    @apply bg-slate-50 text-slate-900;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 dark:bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl;
+  }
+  
+  .glass-card-light {
+    @apply bg-white border border-slate-200 rounded-xl shadow-sm;
+  }
+  
+  .cyber-btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200;
+  }
+
+  .cyber-btn-primary {
+    @apply cyber-btn bg-cyan-500 text-slate-950 hover:bg-cyan-400 shadow-lg shadow-cyan-500/20;
+  }
+
+  .cyber-btn-outline {
+    @apply cyber-btn border border-white/20 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-400 hover:bg-cyan-400/5;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 cursor-pointer;
+  }
+
+  .sidebar-link-active {
+    @apply bg-cyan-500/10 text-cyan-400 border border-cyan-500/20;
+  }
+
+  .sidebar-link-inactive {
+    @apply text-slate-400 hover:text-slate-200 hover:bg-white/5;
+  }
+
+  .stat-card {
+    @apply relative overflow-hidden rounded-xl p-5 border;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2.5 rounded-lg text-sm border outline-none transition-all duration-200 font-sans;
+  }
+
+  .input-dark {
+  @apply input-field bg-white/5 border-white/10 text-slate-100 placeholder-slate-500 focus:border-cyan-500/50 focus:bg-white/10;
+}
+
+  .input-light {
+    @apply input-field bg-white border-slate-300 text-slate-900 placeholder-slate-400 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/20;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-slate-600 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-500; }
+
+/* Animations */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.cyber-grid-bg {
+  background-image: 
+    linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glow-cyan { box-shadow: 0 0 20px rgba(0,212,255,0.2); }
+.glow-green { box-shadow: 0 0 20px rgba(0,255,159,0.2); }
+.text-glow-cyan { text-shadow: 0 0 20px rgba(0,212,255,0.5); }
